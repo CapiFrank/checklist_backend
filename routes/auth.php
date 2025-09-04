@@ -12,9 +12,13 @@ Route::post('/register', [RegisteredUserController::class, 'store'])
     ->middleware('guest')
     ->name('register');
 
-Route::post('/login', [AuthenticatedSessionController::class, 'store'])
+Route::post('/login', [AuthenticatedSessionController::class, 'login'])
     ->middleware('guest')
     ->name('login');
+
+Route::post('/refresh', [AuthenticatedSessionController::class, 'refresh'])
+    ->middleware('guest')
+    ->name('refresh');
 
 Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])
     ->middleware('guest')
@@ -32,6 +36,6 @@ Route::post('/email/verification-notification', [EmailVerificationNotificationCo
     ->middleware(['auth', 'throttle:6,1'])
     ->name('verification.send');
 
-Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])
-    ->middleware('auth')
+Route::post('/logout', [AuthenticatedSessionController::class, 'logout'])
+    ->middleware('auth:api')
     ->name('logout');
